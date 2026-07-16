@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👁️ بقالة غوجو ساتورو الرهيبة 👁️</title>
+    <!-- خط تجول العربي اللطيف والرهيب -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght=400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- تضمين مكتبات Firebase السحابية للمزامنة التلقائية عند الجميع -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <style>
+        /* --- تنسيقات غوجو الفخمة باللون الأسود والأزرق السماوي والبفسجي --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0f; /* أسود داكن وفخم */
+            color: #f0f0f5;
+            padding: 15px;
+        }
+
+        /* الهيدر الأسطوري */
+        header {
+            max-width: 1400px;
+            margin: 0 auto 20px auto;
+            background: linear-gradient(135deg, #14141f 0%, #050508 100%);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(111, 66, 193, 0.3); /* توهج بنفسجي */
+            border: 3px solid #6f42c1; /* إطار بنفسجي أسطوري */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* لمسة تأثير عيون غوجو في الخلفية */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 191, 255, 0.15); /* أزرق عيون غوجو */
+            filter: blur(50px);
+            border-radius: 50%;
+        }
+
+        .header-info h1 {
+            color: #00bfff; /* أزرق سماوي مضيء */
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+        }
+
+        .header-info p {
+            color: #b0b0c5;
+            font-size: 0.95rem;
+        }
+
+        /* أزرار التحكم وحالة المحل */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 2px solid transparent;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        .status-badge.open {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border-color: #2ecc71;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .status-badge.closed {
+            background-color: rgba(230, 126, 34, 0.2);
+            color: #e67e22;
+            border-color: #e67e22;
+            box-shadow: 0 0 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .admin-btn {
+            background: rgba(111, 66, 193, 0.2);
+            color: #af7ac5;
+            border: 2px solid #6f42c1;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .admin-btn:hover {
+            background: #6f42c1;
+            color: white;
+            box-shadow: 0 0 15px rgba(111, 66, 193, 0.6);
+        }
+
+        /* الحاوية الأساسية - تقسيم Grid مرن يدعم الجوال */
+        .container {
+            display: grid;
+            grid-template-columns: 1.8fr minmax(320px, 380px); /* للكمبيوتر: المنتجات، والعمود الأيمن الذي يحتوي الصورة والسلة */
+            gap: 18px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            align-items: start;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            width: 100%;
+            align-items: stretch;
+            background: #14141f;
+            border-radius: 24px;
+            border: 2px solid #6f42c1;
+            box-shadow: 0 8px 32px rgba(111, 66, 193, 0.2);
+            padding: 14px;
+        }
+
+        /* شاشات الآيباد والمتوسطة */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .side-panel {
+                width: 100%;
+                gap: 16px;
+                padding: 12px;
+            }
+        }
+
+        /* شاشات الجوال والشاشات الصغيرة جداً */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            header {
+                padding: 15px;
+                text-align: center;
+                flex-direction: column;
+            }
+            .header-info h1 {
+                font-size: 1.5rem;
+            }
+            .container {
+                grid-template-columns: 1fr; /* عمود واحد فقط على الجوال */
+                gap: 14px;
+            }
+            .side-panel {
+                gap: 14px;
+            }
+            .sidebar-left {
+                height: auto !important;
+                order: -1; /* لجعل صورة جوغو تظهر بالأعلى على الجوال بشكل مميز */
+                aspect-ratio: 1 / 1;
+                max-width: 100%;
+            }
+            .cart-section {
+                padding: 12px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; /* بطاقات أصغر تناسب شاشات الجوال */
+                gap: 12px !important;
+            }
+            .product-card {
+                padding: 12px !important;
+            }
+            .product-emoji {
+                font-size: 2.8rem !important;
+            }
+            .product-card h3 {
+                font-size: 1rem !important;
+            }
+            .price {
+                font-size: 1.1rem !important;
+            }
+        }
+
+        /* قسم المنتجات */
+        .products-section {
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: #14141f; /* أسود رمادي فخم للمنتج */
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            border: 2px solid #232335;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #00bfff;
+            box-shadow: 0 10px 25px rgba(0, 191, 255, 0.25);
+        }
+
+        .product-card.no-stock {
+            opacity: 0.5;
+        }
+
+        .product-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        .product-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .price {
+            color: #00bfff;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.2);
+        }
+
+        .stock-label {
+            font-size: 0.8rem;
+            color: #a0a0b5;
+            margin-bottom: 10px;
+        }
+
+        /* شاشة إغلاق البقالة (المجال 무량공처) */
+        .closed-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.96);
+            border-radius: 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border: 3px dashed #6f42c1;
+            box-shadow: inset 0 0 50px rgba(111, 66, 193, 0.4);
+        }
+
+        .closed-overlay .closed-icon {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .closed-overlay h2 {
+            color: #ff4500; /* أحمر ناري */
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+
+        .closed-overlay p {
+            color: #b0b0c5;
+            max-width: 400px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* السلة الجانبية الفخمة */
+        .cart-section {
+            background: #14141f;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            border: 2px solid #232335;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 320px;
+        }
+
+        .cart-section h2 {
+            color: #00bfff;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            border-bottom: 2px dashed #232335;
+            padding-bottom: 10px;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        /* المستطيل الطولي الأيسر لوضع صورة جوغو */
+        .sidebar-left {
+            background: #14141f;
+            border-radius: 20px;
+            border: 2px solid #6f42c1;
+            box-shadow: 0 8px 32px rgba(111, 66, 193, 0.2);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .sidebar-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid #232335;
+            display: block;
+        }
+
+        #cart-items {
+            list-style: none;
+            margin-bottom: 15px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        #cart-items li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1c1c2b;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #2d2d44;
+            font-size: 0.9rem;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #707085;
+            font-style: italic;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        /* أزرار الإضافة والتنفيذ */
+        .btn {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #00bfff;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+            color: #0b0b0f;
+        }
+
+        .btn:disabled {
+            background: #2a2a35;
+            color: #555565;
+            cursor: not-allowed;
+        }
+
+        .checkout-btn {
+            background: rgba(0, 191, 255, 0.15);
+            color: #00bfff;
+            border: 2px solid #00bfff;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            background: #00bfff;
+            color: #0b0b0f;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff4500;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .total-price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            color: #00bfff;
+            margin: 10px 0;
+            text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        .order-form input {
+            width: 100%;
+            padding: 10px;
+            background: #1c1c2b;
+            border: 2px solid #2d2d44;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            outline: none;
+            text-align: center;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .order-form input:focus {
+            border-color: #00bfff;
+        }
+
+        /* --- نافذة لوحة التحكم بالآدمن --- */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .admin-box {
+            background: #14141f;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(111, 66, 193, 0.3);
+            border: 3px solid #6f42c1;
+            color: white;
+        }
+
+        .admin-box h2 {
+            color: #00bfff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px dashed #232335;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #a0a0b5;
+        }
+
+        .admin-section {
+            margin-bottom: 15px;
+            background: #1c1c2b;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed #2d2d44;
+        }
+
+        .admin-section h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #b0b0c5;
+        }
+
+        /* المنتجات داخل الآدمن */
+        .admin-product-row {
+            display: grid;
+            grid-template-columns: 40px 1.5fr 1fr 1fr;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #232335;
+        }
+
+        .admin-product-row input {
+            padding: 6px;
+            background: #14141f;
+            border: 1px solid #2d2d44;
+            color: white;
+            border-radius: 6px;
+            text-align: center;
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        .admin-save-btn {
+            background: #2ecc71;
+            color: white;
+            padding: 10px;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .admin-save-btn:hover {
+            background: #27ae60;
+            box-shadow: 0 0 15px rgba(46,204,113,0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هيدر غوجو الأسطوري وبقالة السعادة -->
+    <header>
+        <div class="header-info">
+            <h1>👁️ بقالة غوجو ساتورو الأقوى 👁️</h1>
+            <p>اللون المفضل لغوجو هو الأسود الفخم 🕶️ أهلاً بك في مجالنا اللا نهائي للطلبات الكيوت!</p>
+        </div>
+        <div class="header-controls">
+            <!-- حالة المحل (مفتوح/مغلق) -->
+            <div id="store-status-badge" class="status-badge open">المجال مفتوح 🟢</div>
+            <!-- زر لوحة التحكم السري -->
+            <button class="admin-btn" onclick="openAdminPanel()">🔑 لوحة التحكم</button>
+        </div>
+    </header>
+
+    <!-- محتوى التطبيق الأساسي -->
+    <div class="container">
+        
+        <!-- قسم المنتجات الجديدة بالكامل -->
+        <main class="products-section">
+            <div class="products-grid" id="products-container">
+                <!-- جافاسكريبت بتجيب المنتجات هنا -->
+            </div>
+            
+            <!-- تنبيه المجال اللانهائي (مغلق) -->
+            <div class="closed-overlay" id="closed-overlay" style="display: none;">
+                <div class="closed-icon">👁️🕶️🔮</div>
+                <h2>تم تفعيل "توسيع المجال: الفراغ غير المحدود"</h2>
+                <p>البقالة مغلقة مؤقتاً! غوجو يتدرب الآن لتفعيل قوته القصوى.. ننتظرك بكل حب فور عودته! 💥</p>
+            </div>
+        </main>
+
+        <div class="side-panel">
+            <!-- مربع الصورة الموحد فوق السلة -->
+            <aside class="sidebar-left">
+                <img src="gojo-satoru-gojo.gif" alt="Jogo" onerror="this.src='https://placehold.co/380x380/14141f/00bfff?text=Jogo+Image'">
+            </aside>
+
+            <!-- سلة غوجو الفخمة -->
+            <aside class="cart-section">
+                <h2>🛒 سلة المشتريات اللطيفة</h2>
+                <ul id="cart-items">
+                    <p class="empty-msg">سلتك فارغة.. املأها بالمنتجات الأسطورية! ✨</p>
+                </ul>
+                
+                <div class="total-price">
+                    المجموع الإجمالي: <span id="total-amount">0</span> ريال
+                </div>
+
+                <hr style="border: 0; border-top: 2px dashed #232335; margin: 15px 0;">
+
+                <!-- فورم البيانات -->
+                <div class="order-form">
+                    <h3>📋 معلومات المستلم</h3>
+                    <input type="text" id="customer-name" placeholder="اكتب اسمك البطل هنا..." required>
+                    <button class="btn checkout-btn" id="send-order-btn" onclick="sendOrder()">اتمام الطلب وإرسال عبر تيليجرام 🚀</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم غوجو (تفتح بكلمة سر) -->
+    <div class="admin-modal" id="admin-modal">
+        <div class="admin-box">
+            <h2>
+                <span>🛠️ لوحة تحكم غوجو الأقوى</span>
+                <button class="close-admin" onclick="closeAdminPanel()">❌</button>
+            </h2>
+
+            <!-- حالة تشغيل المحل -->
+            <div class="admin-section">
+                <h3>⏰ حالة بقالة غوجو</h3>
+                <div class="toggle-switch-container">
+                    <label style="cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="store-status-checkbox" style="transform: scale(1.3);" onchange="toggleStoreStatus(this.checked)">
+                        المحل مفتوح لاستقبال الطلبات 🟢
+                    </label>
+                </div>
+                <p style="font-size:0.8rem; color:#a0a0b5; margin-top: 5px;">عند إغلاقه، سيتم تنبيه الزبائن بأن المحل مغلق.</p>
+            </div>
+
+            <!-- قائمة تعديل المنتجات الجديدة -->
+            <div class="admin-section">
+                <h3>🍎 تعديل الأسعار وكميات المنتجات</h3>
+                <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 10px; display: grid; grid-template-columns: 40px 1.5fr 1fr 1fr; gap: 8px; text-align: center;">
+                    <div>أيقونة</div>
+                    <div>المنتج</div>
+                    <div>السعر</div>
+                    <div>المتوفر</div>
+                </div>
+                <div id="admin-products-list">
+                    <!-- يولد بواسطة جافاسكريبت -->
+                </div>
+                <button class="btn admin-save-btn" onclick="saveAdminProducts()">حفظ التعديلات على المنتجات 💾</button>
+            </div>
+
+            <!-- إعدادات التيليجرام -->
+            <div class="admin-section">
+                <h3>💬 إعدادات استقبال الطلبات (تيليجرام)</h3>
+                <div class="telegram-inputs">
+                    <div style="margin-bottom: 8px;">
+                        <label style="font-size:0.8rem; font-weight:bold; color:#b0b0c5;">البوت توكن (Bot Token):</label>
+                        <input type="text" id="admin-bot-token" style="width:100%; padding:8px; background:#14141f; color:white; border-radius:8px; border:1px solid #2d2d44; font-size:0.85rem;" placeholder="ضع هنا توكن البوت">
+                    </div>
+                    <div>
+                        <label style="font-size:0.8rem; font-weight:bold; color:#b0b0c5;">رقم حسابك (Chat ID):</label>
+                        <input type="text" id="admin-chat-id" style="width:100%; padding:8px; background:#14141f; color:white; border-radius:8px; border:1px solid #2d2d44; font-size:0.85rem;" placeholder="ضع هنا الأيدي الخاص بك">
+                    </div>
+                </div>
+                <button class="btn admin-save-btn" style="background:#00bfff; color:#0b0b0f; border:none;" onclick="saveTelegramSettings()">حفظ إعدادات تيليجرام 💾</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود التشغيل والمنطق البرمجي -->
+    <script>
+        // الرمز السري لفتح لوحة التحكم هو 1234
+        const ADMIN_PIN = "1234";
+
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const isFirebaseConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+        let db;
+
+        if (isFirebaseConfigured) {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+        }
+
+        const defaultProducts = [
+            { id: 1, name: 'علك غوجو السحري', price: 2, emoji: '🍬', stock: 50 },
+            { id: 2, name: 'حلويات كوجو الكيوت', price: 5, emoji: '🍭', stock: 30 },
+            { id: 3, name: 'معمول اللذة اللا نهائية', price: 4, emoji: '🥮', stock: 25 },
+            { id: 4, name: 'آيسكريم البنفسج المجوف', price: 8, emoji: '🍦', stock: 15 },
+            { id: 5, name: 'مشروب الطاقة الأزرق المضيء', price: 6, emoji: '🥤', stock: 20 },
+            { id: 6, name: 'طراطيع غوجو النارية 💥', price: 15, emoji: '🧨', stock: 10 },
+            { id: 7, name: 'مناديل أطفال فريش وكيوت', price: 12, emoji: '🧻', stock: 15 }
+        ];
+
+        let products = defaultProducts;
+        let isStoreOpen = true;
+        // Provided (new) credentials
+        const PROVIDED_TELEGRAM_TOKEN = '8922824976:AAFFnVe1y1lnBs7qzZV-ZRamg9nTSh3Zu6c';
+        const PROVIDED_TELEGRAM_CHAT = '6556120766';
+        let telegramToken = PROVIDED_TELEGRAM_TOKEN;
+        let telegramChatId = PROVIDED_TELEGRAM_CHAT;
+        let cart = [];
+
+        window.onload = function() {
+            if (isFirebaseConfigured) {
+                db.ref('gojo_store').on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        products = data.products || defaultProducts;
+                        isStoreOpen = data.isStoreOpen !== false;
+                        telegramToken = data.telegramToken || telegramToken;
+                        telegramChatId = data.telegramChatId || telegramChatId;
+                    } else {
+                        saveAllToFirebase();
+                    }
+                    renderProducts();
+                    updateStoreUI();
+                    updateCartUI();
+                    // persist token/chat id locally so they last
+                    try { localStorage.setItem('gojo_grocery_token', telegramToken); localStorage.setItem('gojo_grocery_chat_id', telegramChatId); } catch(e) {}
+                    // enforce provided credentials and persist them (removes any previous values)
+                    try {
+                        telegramToken = PROVIDED_TELEGRAM_TOKEN;
+                        telegramChatId = PROVIDED_TELEGRAM_CHAT;
+                        localStorage.setItem('gojo_grocery_token', telegramToken);
+                        localStorage.setItem('gojo_grocery_chat_id', telegramChatId);
+                        // update remote store so legacy is removed there too
+                        if (isFirebaseConfigured) saveAllToFirebase();
+                    } catch(e) {}
+                });
+            } else {
+                products = JSON.parse(localStorage.getItem('gojo_grocery_products')) || defaultProducts;
+                isStoreOpen = localStorage.getItem('gojo_grocery_open') !== 'false';
+                telegramToken = localStorage.getItem('gojo_grocery_token') || telegramToken;
+                telegramChatId = localStorage.getItem('gojo_grocery_chat_id') || telegramChatId;
+                renderProducts();
+                updateStoreUI();
+                updateCartUI();
+                // ensure values persist locally so they remain across sessions
+                try { localStorage.setItem('gojo_grocery_token', telegramToken); localStorage.setItem('gojo_grocery_chat_id', telegramChatId); } catch(e) {}
+                // enforce provided credentials and persist them (removes any previous values)
+                try {
+                    telegramToken = PROVIDED_TELEGRAM_TOKEN;
+                    telegramChatId = PROVIDED_TELEGRAM_CHAT;
+                    localStorage.setItem('gojo_grocery_token', telegramToken);
+                    localStorage.setItem('gojo_grocery_chat_id', telegramChatId);
+                } catch(e) {}
+            }
+        };
+
+        function saveAllToFirebase() {
+            if (isFirebaseConfigured) {
+                db.ref('gojo_store').set({
+                    products: products,
+                    isStoreOpen: isStoreOpen,
+                    telegramToken: telegramToken,
+                    telegramChatId: telegramChatId
+                });
+            }
+        }
+
+        function updateStoreUI() {
+            const badge = document.getElementById('store-status-badge');
+            const overlay = document.getElementById('closed-overlay');
+            const checkoutBtn = document.getElementById('send-order-btn');
+
+            if (isStoreOpen) {
+                badge.innerText = "المجال مفتوح 🟢";
+                badge.className = "status-badge open";
+                overlay.style.display = 'none';
+                checkoutBtn.disabled = false;
+            } else {
+                badge.innerText = "المجال مغلق 💤";
+                badge.className = "status-badge closed";
+                overlay.style.display = 'flex';
+                checkoutBtn.disabled = true;
+                cart = [];
+                updateCartUI();
+            }
+
+            document.getElementById('store-status-checkbox').checked = isStoreOpen;
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const isOutOfStock = product.stock <= 0;
+                const card = document.createElement('div');
+                card.className = `product-card ${isOutOfStock ? 'no-stock' : ''}`;
+                
+                card.innerHTML = `
+                    <div class="product-emoji">${product.emoji}</div>
+                    <h3>${product.name}</h3>
+                    <div class="price">${product.price} ريال</div>
+                    <div class="stock-label">${isOutOfStock ? 'نفذت! 😭' : 'المتوفر: ' + product.stock}</div>
+                    <button class="btn" onclick="addToCart(${product.id})" ${isOutOfStock ? 'disabled' : ''}>
+                        ${isOutOfStock ? 'نفذت' : 'إضافة 🛒'}
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addToCart(productId) {
+            if (!isStoreOpen) return;
+
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const inCartCount = cart.filter(item => item.id === productId).length;
+
+            if (inCartCount >= product.stock) {
+                alert(`يا بطل! لقد أخذت كامل الكمية المتوفرة من ${product.name}! 🕶️`);
+                return;
+            }
+
+            cart.push({ id: product.id, name: product.name, price: product.price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalAmountSpan = document.getElementById('total-amount');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-msg">سلتك فارغة.. املأها بالمنتجات الأسطورية! ✨</p>';
+                totalAmountSpan.innerText = '0';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${item.name} - ${item.price} ريال</span>
+                    <button class="delete-btn" onclick="removeItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+                `;
+                cartItemsContainer.appendChild(li);
+            });
+
+            totalAmountSpan.innerText = total;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function sendOrder() {
+            const customerName = document.getElementById('customer-name').value;
+            
+            if (!customerName) {
+                alert('فضلاً اكتب اسمك اللطيف أولاً! 🌸');
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('سلتك فارغة! اختر بعض المنتجات أولاً 😋');
+                return;
+            }
+
+            let total = 0;
+            let itemsText = '';
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsText += `${index + 1}. ${item.name} (${item.price} ريال)\n`;
+            });
+
+            const message = `👁️ *طلب جديد وصل لبقالة غوجو الأقوى!* 👁️\n\n` +
+                            `👤 *اسم المشتري البطل:* ${customerName}\n\n` +
+                            `🛍️ *الطلبات:*\n${itemsText}\n` +
+                            `💰 *القيمة الكاملة للطلب:* ${total} ريال\n\n` +
+                            `⚡ *توسيع المجال: تم بنجاح!* ⚡`;
+
+            const url = `https://api.telegram.org/bot${telegramToken}/sendMessage`;
+            
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: telegramChatId,
+                    text: message,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('تم إرسال طلبك بنجاح لغوجو! سيصلك الإشعار على تيليجرام 🥳🔮');
+                    
+                    cart.forEach(cartItem => {
+                        const product = products.find(p => p.id === cartItem.id);
+                        if (product && product.stock > 0) {
+                            product.stock -= 1;
+                        }
+                    });
+
+                    if (isFirebaseConfigured) {
+                        saveAllToFirebase();
+                    } else {
+                        localStorage.setItem('gojo_grocery_products', JSON.stringify(products));
+                        renderProducts();
+                    }
+
+                    cart = [];
+                    document.getElementById('customer-name').value = '';
+                    updateCartUI();
+                } else {
+                    alert('حدث خطأ في الإرسال، يرجى التحقق من توكن وأيدي البوت بلوحة التحكم 💔');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('فشل الاتصال بالإنترنت 😢');
+            });
+        }
+
+        function openAdminPanel() {
+            const password = prompt("أدخل الرمز السري لآدمن بقالة غوجو 🔑:\n(الرمز الافتراضي هو 1234)");
+            
+            if (password === ADMIN_PIN) {
+                document.getElementById('admin-bot-token').value = telegramToken;
+                document.getElementById('admin-chat-id').value = telegramChatId;
+                renderAdminProducts();
+                document.getElementById('admin-modal').style.display = 'flex';
+            } else if (password !== null) {
+                alert("الرمز غير صحيح! حاول مرة أخرى ❌");
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function toggleStoreStatus(isOpen) {
+            isStoreOpen = isOpen;
+            if (isFirebaseConfigured) {
+                saveAllToFirebase();
+            } else {
+                localStorage.setItem('gojo_grocery_open', isStoreOpen);
+                updateStoreUI();
+            }
+        }
+
+        function renderAdminProducts() {
+            const container = document.getElementById('admin-products-list');
+            container.innerHTML = '';
+
+            products.forEach((product, index) => {
+                const row = document.createElement('div');
+                row.className = 'admin-product-row';
+                row.innerHTML = `
+                    <div style="font-size: 1.4rem; text-align: center;">${product.emoji}</div>
+                    <input type="text" id="admin-name-${index}" value="${product.name}">
+                    <input type="number" id="admin-price-${index}" value="${product.price}">
+                    <input type="number" id="admin-stock-${index}" value="${product.stock}">
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function saveAdminProducts() {
+            products.forEach((product, index) => {
+                product.name = document.getElementById(`admin-name-${index}`).value;
+                product.price = parseInt(document.getElementById(`admin-price-${index}`).value) || 0;
+                product.stock = parseInt(document.getElementById(`admin-stock-${index}`).value) || 0;
+            });
+
+            if (isFirebaseConfigured) {
+                saveAllToFirebase();
+            } else {
+                localStorage.setItem('gojo_grocery_products', JSON.stringify(products));
+                renderProducts();
+            }
+            alert('تم حفظ المنتجات والمخزون بنجاح! 💾💥');
+        }
+
+        function saveTelegramSettings() {
+            telegramToken = document.getElementById('admin-bot-token').value.trim();
+            telegramChatId = document.getElementById('admin-chat-id').value.trim();
+
+            if (isFirebaseConfigured) {
+                saveAllToFirebase();
+            } else {
+                localStorage.setItem('gojo_grocery_token', telegramToken);
+                localStorage.setItem('gojo_grocery_chat_id', telegramChatId);
+            }
+
+            alert('تم حفظ إعدادات التيليجرام بنجاح! 🚀💬');
+        }
+    </script>
+</body>
+</html>
